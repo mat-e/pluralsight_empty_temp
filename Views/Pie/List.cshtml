@@ -1,42 +1,8 @@
-﻿@model IEnumerable<pluralsight_empty_temp.Models.Pie>
-
-<!DOCTYPE html>
-
-<html>
-<head>
-	<meta name="viewport" content="width=device-width" />
-	<title>Bethany's Pie Shop</title>
-	<link href="https://fonts.googleapis.com/css?family=Work+Sans" rel="stylesheet" type="text/css">
-	<link rel="stylesheet" href="/lib/bootstrap/css/bootstrap.min.css" />
-	<link rel="stylesheet" href="/css/site.css" />
-</head>
-<body>
-	<div class="container">
-		<header>
-			<nav class="navbar navbar-expand-lg navbar-dark fixed-top bg-primary" aria-label="Bethany's Pie Shop navigation header">
-				<div class="container-xl">
-					<a class="navbar-brand" href="/">
-						<img src="/images/bethanys-pie-shop-logo.png" width="151" height="47"
-							 class="d-inline-block align-top mb-2 mt-1" alt="Bethany's Pie Shop Logo">
-					</a>
-					<div class="collapse navbar-collapse" id="navbarCollapse">
-						<ul class="navbar-nav me-auto mb-2 mb-lg-0">
-							<li class="nav-item">
-								<a href="/Pie/List" class="nav-link">Pies</a>
-							</li>
-							<li class="nav-item">
-								<a href="/Contact/Index" class="nav-link">Contact</a>
-							</li>
-						</ul>
-					</div>
-				</div>
-			</nav>
-		</header>
-
-		<h1 class="mt-5 pt-4">Pies</h1>
+﻿@model PieListViewModel
+		<h1 class="mt-5 pt-4">@Model.CurrentCategory</h1>
 
 		<div class="row row-cols-1 row-cols-md-3 g-4">
-			@foreach (var pie in Model)
+			@foreach (var pie in Model.Pies)
 			{
 				<div class="col">
 					<div class="card pie-card h-100 position-relative">
@@ -77,8 +43,4 @@
 					</div>
 				</div>
 			}
-		</div>
 	</div>
-
-</body>
-</html>

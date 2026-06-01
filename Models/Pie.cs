@@ -21,5 +21,9 @@ namespace pluralsight_empty_temp.Models
 
         public bool InStock { get; set; }
 
+        // key and nav
+        public int CategoryId { get; set; }
+        public Category? Category { get; set; }
+
     }
 }
